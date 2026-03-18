@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #800000;           /* deep maroon */
+  --accent: #D4AF37;            /* gold */
+  --autumn: #556B2F;            /* olive */
+  --bg: #FFFFFF;
+}
+
+body {
+  background-color: var(--bg);
+  color: #111827; /* text-gray-900 */
+  font-family: var(--font-inter), sans-serif;
+}

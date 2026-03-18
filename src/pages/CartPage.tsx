@@ -31,7 +31,7 @@ export default function CartPage() {
           <div className="md:col-span-2 space-y-4">
             {items.map(item => (
               <div key={`${item.product.id}-${item.selectedSize}-${item.selectedColor}`} className="flex gap-4 p-4 bg-card rounded-lg shadow-[0_0_0_1px_rgba(0,0,0,0.05),0_2px_4px_rgba(0,0,0,0.05)]">
-                <div className={`w-20 h-24 rounded-md flex-shrink-0 ${item.product.imageColor}`} />
+                <img src={item.product.image} alt={item.product.name} className="w-20 h-24 rounded-md flex-shrink-0 object-cover bg-secondary" />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
                     <div>

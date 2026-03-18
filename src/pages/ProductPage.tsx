@@ -19,7 +19,7 @@ export default function ProductPage() {
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState('description');
   const [added, setAdded] = useState(false);
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [zoomed, setZoomed] = useState(false);
 
   if (!product) return <Layout><div className="max-w-7xl mx-auto px-4 py-20 text-center"><h1 className="text-2xl font-bold">Product not found</h1><Link to="/shop" className="text-primary mt-4 inline-block hover:underline">Back to Shop</Link></div></Layout>;
 
@@ -32,9 +32,6 @@ export default function ProductPage() {
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
   };
-
-  // Simulate multiple images with color variations
-  const imageVariants = product.colors.map((c) => `bg-[${c}]`);
 
   const tabs = [
     { id: 'description', label: 'Details' },
@@ -57,24 +54,20 @@ export default function ProductPage() {
         <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           {/* Images */}
           <div className="space-y-3">
-            <motion.div
-              key={selectedImageIndex}
-              initial={{ opacity: 0.8 }}
-              animate={{ opacity: 1 }}
-              className={`aspect-[3/4] ${product.imageColor} rounded-lg cursor-crosshair relative overflow-hidden group`}
-              style={{ opacity: 1 - selectedImageIndex * 0.15 }}
+            <div
+              className={`relative overflow-hidden rounded-lg bg-secondary cursor-crosshair ${zoomed ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+              onClick={() => setZoomed(!zoomed)}
             >
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/5" />
-            </motion.div>
-            <div className="flex gap-2">
-              {product.colors.map((color, i) => (
-                <button
-                  key={i}
-                  onClick={() => setSelectedImageIndex(i)}
-                  className={`w-16 h-20 rounded-md border-2 transition-colors ${selectedImageIndex === i ? 'border-primary' : 'border-transparent'}`}
-                  style={{ backgroundColor: color }}
-                />
-              ))}
+              <img
+                src={product.image}
+                alt={product.name}
+                className={`aspect-[3/4] w-full object-cover transition-transform duration-500 ${zoomed ? 'scale-150' : 'scale-100'}`}
+              />
+              {product.originalPrice && (
+                <span className="absolute top-3 left-3 text-xs px-2 py-0.5 bg-primary text-primary-foreground rounded-full font-medium">
+                  {Math.round((1 - product.price / product.originalPrice) * 100)}% OFF
+                </span>
+              )}
             </div>
           </div>
 
@@ -88,11 +81,6 @@ export default function ProductPage() {
                 {product.originalPrice && (
                   <span className="text-sm text-muted-foreground line-through tabular-nums">Rs. {product.originalPrice.toLocaleString()}</span>
                 )}
-                {product.originalPrice && (
-                  <span className="text-xs px-2 py-0.5 bg-primary text-primary-foreground rounded-full font-medium">
-                    {Math.round((1 - product.price / product.originalPrice) * 100)}% OFF
-                  </span>
-                )}
               </div>
             </div>
 
@@ -105,7 +93,7 @@ export default function ProductPage() {
                 {product.colors.map((color, i) => (
                   <button
                     key={i}
-                    onClick={() => { setSelectedColor(i); setSelectedImageIndex(i); }}
+                    onClick={() => setSelectedColor(i)}
                     className={`w-8 h-8 rounded-full border-2 transition-all ${selectedColor === i ? 'border-primary scale-110' : 'border-border'}`}
                     style={{ backgroundColor: color }}
                   />
@@ -147,13 +135,13 @@ export default function ProductPage() {
             <div className="flex gap-3">
               <button
                 onClick={handleAdd}
-                className={`flex-1 h-12 rounded-lg font-medium text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${added ? 'bg-green-600 text-card' : 'bg-primary text-primary-foreground'}`}
+                className={`flex-1 h-12 rounded-lg font-medium text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${added ? 'bg-green-600 text-white' : 'bg-primary text-primary-foreground'}`}
               >
                 {added ? <><Check className="w-4 h-4" /> Added to Bag</> : <><ShoppingBag className="w-4 h-4" /> Add to Bag — Rs. {(product.price * quantity).toLocaleString()}</>}
               </button>
               <button
                 onClick={() => toggleWishlist(product.id)}
-                className={`w-12 h-12 rounded-lg border flex items-center justify-center transition-colors ${wishlisted ? 'border-primary bg-maroon-50' : 'border-border hover:bg-secondary'}`}
+                className={`w-12 h-12 rounded-lg border flex items-center justify-center transition-colors ${wishlisted ? 'border-primary bg-primary/10' : 'border-border hover:bg-secondary'}`}
               >
                 <Heart className={`w-5 h-5 ${wishlisted ? 'fill-primary text-primary' : ''}`} />
               </button>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { CATEGORIES } from '@/lib/data';
+import { CATEGORIES, WHATSAPP_NUMBER } from '@/lib/data';
 
 export default function Footer() {
   return (
@@ -9,6 +9,12 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-bold tracking-[-0.03em] mb-4">VELVURY</h3>
             <p className="text-sm text-background/60 leading-relaxed">Timeless fashion for every celebration — affordable premium wear for men & women across Pakistan.</p>
+            <div className="flex gap-3 mt-4">
+              {['Instagram', 'Facebook', 'TikTok'].map(s => (
+                <a key={s} href="#" className="text-xs text-background/40 hover:text-background transition-colors">{s}</a>
+              ))}
+              <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="text-xs text-background/40 hover:text-background transition-colors">WhatsApp</a>
+            </div>
           </div>
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-widest mb-4 text-background/40">Shop</h4>
@@ -52,10 +58,13 @@ export default function Footer() {
                 ))}
               </div>
             </div>
+            <div className="mt-4 flex items-center gap-1 text-xs text-background/30">
+              <span>🔒 Secure Checkout</span>
+            </div>
           </div>
         </div>
         <div className="border-t border-background/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-xs text-background/40">© 2026 Velvury. All rights reserved.</p>
+          <p className="text-xs text-background/40">© 2026 Velvury. All rights reserved. Made with ❤️ in Pakistan</p>
           <p className="text-xs text-background/40">Helpline: 0800-VELVURY | support@velvury.pk</p>
         </div>
       </div>

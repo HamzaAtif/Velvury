@@ -33,8 +33,13 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
       transition={{ duration: 0.4, delay: index * 0.05 }}
     >
       <Link to={`/product/${product.id}`} className="group block">
-        <div className="relative overflow-hidden rounded-lg">
-          <div className={`aspect-[3/4] ${product.imageColor} transition-transform duration-500 group-hover:scale-[1.02]`} />
+        <div className="relative overflow-hidden rounded-lg bg-secondary">
+          <img
+            src={product.image}
+            alt={product.name}
+            className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+            loading="lazy"
+          />
           {product.tags.length > 0 && (
             <div className="absolute top-2 left-2 flex gap-1 flex-wrap">
               {product.tags.slice(0, 2).map(tag => (

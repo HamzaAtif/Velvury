@@ -2,49 +2,54 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import heroEid from '@/assets/hero/hero-eid.jpg';
+import heroWinter from '@/assets/hero/hero-winter.jpg';
+import heroPret from '@/assets/hero/hero-pret.jpg';
 
 const slides = [
   {
-    bg: 'bg-[#2E4A3E]',
-    accent: 'text-accent',
+    image: heroEid,
     title: 'Eid Festive Collection \'26',
     subtitle: 'Celebrate in style with our handcrafted festive ensembles',
     cta: 'Shop Eid Deals',
     link: '/eid-2026',
+    showCountdown: true,
   },
   {
-    bg: 'bg-[#4A3728]',
-    accent: 'text-gold-400',
+    image: heroWinter,
     title: 'Autumn/Winter Layers',
     subtitle: 'Cozy khaddar and velvet pieces for the season',
     cta: 'Explore Collection',
     link: '/category/mens-khaddar',
+    showCountdown: false,
   },
   {
-    bg: 'bg-[#8B6969]',
-    accent: 'text-maroon-100',
+    image: heroPret,
     title: 'Everyday Pret',
     subtitle: 'Effortless style for your daily wardrobe',
     cta: 'Shop Pret',
     link: '/category/womens-pret',
+    showCountdown: false,
   },
 ];
 
 function CountdownTimer() {
-  const [timeLeft, setTimeLeft] = useState({ days: 12, hours: 8, minutes: 45, seconds: 30 });
+  const eidDate = new Date('2026-06-17T00:00:00');
+  const [timeLeft, setTimeLeft] = useState(getTimeLeft());
+
+  function getTimeLeft() {
+    const diff = eidDate.getTime() - Date.now();
+    if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    return {
+      days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((diff / (1000 * 60)) % 60),
+      seconds: Math.floor((diff / 1000) % 60),
+    };
+  }
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(prev => {
-        let { days, hours, minutes, seconds } = prev;
-        seconds--;
-        if (seconds < 0) { seconds = 59; minutes--; }
-        if (minutes < 0) { minutes = 59; hours--; }
-        if (hours < 0) { hours = 23; days--; }
-        if (days < 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-        return { days, hours, minutes, seconds };
-      });
-    }, 1000);
+    const timer = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
     return () => clearInterval(timer);
   }, []);
 
@@ -59,10 +64,10 @@ function CountdownTimer() {
     <div className="flex gap-3">
       {units.map(u => (
         <div key={u.label} className="text-center">
-          <div className="bg-card/20 backdrop-blur-sm rounded-lg w-14 h-14 flex items-center justify-center text-xl font-bold tabular-nums">
+          <div className="bg-card/20 backdrop-blur-sm rounded-lg w-14 h-14 flex items-center justify-center text-xl font-bold tabular-nums text-card">
             {String(u.value).padStart(2, '0')}
           </div>
-          <span className="text-[10px] uppercase tracking-wider opacity-70 mt-1 block">{u.label}</span>
+          <span className="text-[10px] uppercase tracking-wider text-card/70 mt-1 block">{u.label}</span>
         </div>
       ))}
     </div>
@@ -88,15 +93,17 @@ export default function HeroSlider() {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6 }}
-          className={`${slide.bg} text-card min-h-[70vh] md:min-h-[80vh] flex items-center`}
+          className="relative min-h-[70vh] md:min-h-[80vh] flex items-center"
         >
-          <div className="max-w-7xl mx-auto px-4 py-20 w-full">
+          <img src={slide.image} alt={slide.title} className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-transparent" />
+          <div className="relative max-w-7xl mx-auto px-4 py-20 w-full">
             <div className="max-w-xl space-y-6">
               <motion.p
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className={`text-xs uppercase tracking-[0.2em] font-medium ${slide.accent}`}
+                className="text-xs uppercase tracking-[0.2em] font-medium text-accent"
               >
                 New Collection
               </motion.p>
@@ -104,7 +111,7 @@ export default function HeroSlider() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="text-4xl md:text-6xl font-bold tracking-[-0.04em] text-balance leading-[1.1]"
+                className="text-4xl md:text-6xl font-bold tracking-[-0.04em] text-balance leading-[1.1] text-card"
               >
                 {slide.title}
               </motion.h1>
@@ -112,20 +119,20 @@ export default function HeroSlider() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="text-lg opacity-80 text-pretty"
+                className="text-lg text-card/80 text-pretty"
               >
                 {slide.subtitle}
               </motion.p>
-              {current === 0 && (
+              {slide.showCountdown && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}>
-                  <p className="text-xs uppercase tracking-widest mb-2 opacity-60">Eid Sale Ends In</p>
+                  <p className="text-xs uppercase tracking-widest mb-2 text-card/60">Eid Sale Ends In</p>
                   <CountdownTimer />
                 </motion.div>
               )}
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
                 <Link
                   to={slide.link}
-                  className="inline-flex items-center h-12 px-8 bg-card text-card-foreground rounded-lg font-medium text-sm hover:opacity-90 transition-all active:scale-[0.98]"
+                  className="inline-flex items-center h-12 px-8 bg-primary text-primary-foreground rounded-lg font-medium text-sm hover:opacity-90 transition-all active:scale-[0.98]"
                 >
                   {slide.cta}
                 </Link>

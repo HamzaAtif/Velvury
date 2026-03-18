@@ -1,0 +1,25 @@
+{
+  "pages": {
+    "/shop/page": [
+      "static/chunks/ac72d_next_dist_88ef657c._.js",
+      "static/chunks/Desktop_velvury-festive-style-main_src_app_favicon_ico_mjs_4e649b1b._.js",
+      "static/chunks/[root-of-the-server]__b700c43e._.css",
+      "static/chunks/ac72d_334a2688._.js",
+      "static/chunks/Desktop_velvury-festive-style-main_src_components_FloatingWhatsApp_tsx_aaf7f6ad._.js",
+      "static/chunks/Desktop_velvury-festive-style-main_src_app_layout_tsx_675a2743._.js",
+      "static/chunks/ac72d_next_dist_client_components_builtin_global-error_bc44ca13.js",
+      "static/chunks/ac72d_63ea9e5c._.js",
+      "static/chunks/Desktop_velvury-festive-style-main_src_components_fb49b52a._.js",
+      "static/chunks/Desktop_velvury-festive-style-main_src_app_shop_page_tsx_bc44ca13._.js",
+      "static/chunks/[turbopack]_browser_dev_hmr-client_hmr-client_ts_4186605d._.js",
+      "static/chunks/ac72d_next_dist_compiled_react-dom_939bfda5._.js",
+      "static/chunks/ac72d_next_dist_compiled_next-devtools_index_fac3efcc.js",
+      "static/chunks/ac72d_next_dist_compiled_486bfa7e._.js",
+      "static/chunks/ac72d_next_dist_client_48670f03._.js",
+      "static/chunks/ac72d_next_dist_7355a6c1._.js",
+      "static/chunks/ac72d_@swc_helpers_cjs_2e986800._.js",
+      "static/chunks/Desktop_velvury-festive-style-main_a0ff3932._.js",
+      "static/chunks/turbopack-Desktop_velvury-festive-style-main_fec544b1._.js"
+    ]
+  }
+}

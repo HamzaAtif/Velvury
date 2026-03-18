@@ -5,13 +5,20 @@ import ProductCard from '@/components/shop/ProductCard';
 import Layout from '@/components/layout/Layout';
 import { PRODUCTS } from '@/lib/data';
 
+import product1 from '@/assets/products/product-1.jpg';
+import product6 from '@/assets/products/product-6.jpg';
+import product7 from '@/assets/products/product-7.jpg';
+import product2 from '@/assets/products/product-2.jpg';
+import product8 from '@/assets/products/product-8.jpg';
+import product3 from '@/assets/products/product-3.jpg';
+
 const categories = [
-  { label: "Women's Pret", slug: 'womens-pret', color: 'bg-[#BC8F8F]' },
-  { label: "Women's Velvet", slug: 'womens-velvet', color: 'bg-[#4A0E2E]' },
-  { label: "Men's Pret", slug: 'mens-pret', color: 'bg-[#36454F]' },
-  { label: "Men's Khaddar", slug: 'mens-khaddar', color: 'bg-[#556B2F]' },
-  { label: 'Unstitched', slug: 'womens-unstitched', color: 'bg-[#FFDAB9]' },
-  { label: 'Eid Festive', slug: 'eid-specials', color: 'bg-[#2E4A3E]' },
+  { label: "Women's Pret", slug: 'womens-pret', image: product1 },
+  { label: "Women's Velvet", slug: 'womens-velvet', image: product6 },
+  { label: "Men's Pret", slug: 'mens-pret', image: product7 },
+  { label: "Men's Khaddar", slug: 'mens-khaddar', image: product2 },
+  { label: 'Unstitched', slug: 'womens-unstitched', image: product8 },
+  { label: 'Eid Festive', slug: 'eid-specials', image: product3 },
 ];
 
 export default function Index() {
@@ -29,7 +36,9 @@ export default function Index() {
           {categories.map((cat, i) => (
             <motion.div key={cat.slug} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}>
               <Link to={cat.slug === 'eid-specials' ? '/eid-2026' : `/category/${cat.slug}`} className="group block">
-                <div className={`${cat.color} aspect-square rounded-lg transition-transform duration-300 group-hover:scale-[1.02]`} />
+                <div className="aspect-square rounded-lg overflow-hidden bg-secondary">
+                  <img src={cat.image} alt={cat.label} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.05]" loading="lazy" />
+                </div>
                 <p className="mt-2 text-sm font-medium text-center">{cat.label}</p>
               </Link>
             </motion.div>
@@ -49,7 +58,7 @@ export default function Index() {
       </section>
 
       {/* Eid Banner */}
-      <section className="bg-[#2E4A3E] text-card py-16">
+      <section className="bg-[hsl(var(--olive-900))] text-card py-16">
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-10">
             <p className="text-xs uppercase tracking-[0.2em] text-accent mb-2">Limited Time</p>

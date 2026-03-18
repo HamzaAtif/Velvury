@@ -1,0 +1,11 @@
+{
+  "pages": {
+    "/favicon.ico/route": [
+      "static/chunks/8cc4935e43be6c92.js",
+      "static/chunks/6b31684d9b66c704.js",
+      "static/chunks/46b1dc8533ad2ce9.js",
+      "static/chunks/e00cde8a3b2911b6.js",
+      "static/chunks/turbopack-e4bfb07a0bbd5a0c.js"
+    ]
+  }
+}
